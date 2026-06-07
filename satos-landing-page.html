@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SAT OS — SAT Math Programs · Summer 2026</title>
+<meta name="description" content="Two structured SAT Math programs taught by Dharmik Chokshi and Mahendra Nerella. Small groups of 6. Live online. Summer 2026."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+
+/* ────────────────────────────────────────────────────
+   RESET & TOKENS
+──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:      #0d1d38;
+  --navy-mid:  #172d56;
+  --navy-lt:   #1e3a6e;
+  --blue:      #1f4e99;
+  --blue-lt:   #3470cc;
+  --blue-pale: #e8f0fc;
+  --blue-mid:  #c8dafc;
+  --gold:      #c4882e;
+  --gold-lt:   #f0c45a;
+  --gold-pale: #fdf4e0;
+  --gold-bdr:  #edd9a0;
+  --slate:     #3d4f6a;
+  --sub:       #5a6a84;
+  --mist:      #f2f5fb;
+  --mist2:     #eaeff8;
+  --border:    #d0d9ea;
+  --text:      #18253a;
+  --white:     #ffffff;
+  --green:     #1e6e36;
+  --green-pale:#e4f4ea;
+  --red-pale:  #fdf0ec;
+  --red:       #b84020;
+  --radius:    14px;
+  --radius-lg: 20px;
+  --shadow:    0 4px 32px rgba(13,29,56,0.10);
+  --shadow-lg: 0 12px 56px rgba(13,29,56,0.16);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4,h5 { font-family: 'DM Serif Display', serif; font-weight: 400; line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ────────────────────────────────────────────────────
+   UTILITY
+──────────────────────────────────────────────────── */
+.container      { max-width: 900px;  margin: 0 auto; padding: 0 24px; }
+.container--md  { max-width: 760px;  margin: 0 auto; padding: 0 24px; }
+.container--wide{ max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+.lbl {
+  display: block;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 10px;
+}
+.lbl--gold  { color: var(--gold); }
+.lbl--white { color: var(--gold-lt); }
+.lbl--muted { color: rgba(255,255,255,0.45); }
+
+.pill {
+  display: inline-block;
+  padding: 4px 14px; border-radius: 50px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+}
+.pill--blue  { background: var(--blue-pale); color: var(--blue); }
+.pill--gold  { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--gold-bdr); }
+.pill--white { background: rgba(255,255,255,0.10); color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.18); }
+
+.btn {
+  display: inline-block;
+  padding: 15px 36px; border-radius: 50px;
+  font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700;
+  letter-spacing: 0.03em; cursor: pointer; border: none;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--gold  {
+  background: var(--gold); color: var(--white);
+  box-shadow: 0 4px 20px rgba(196,136,46,0.35);
+}
+.btn--gold:hover { background: #b07828; box-shadow: 0 8px 32px rgba(196,136,46,0.42); }
+.btn--ghost {
+  background: rgba(255,255,255,0.08); color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.25);
+}
+.btn--ghost:hover { background: rgba(255,255,255,0.14); }
+.btn--outline-blue {
+  background: transparent; color: var(--blue);
+  border: 2px solid var(--blue);
+}
+.btn--outline-blue:hover { background: var(--blue-pale); }
+
+section { padding: 88px 0; }
+.section-title { font-size: clamp(28px, 4.5vw, 42px); color: var(--navy); margin-bottom: 14px; }
+.section-sub { font-size: 16px; color: var(--sub); line-height: 1.75; max-width: 580px; }
+
+/* ────────────────────────────────────────────────────
+   SCROLL REVEAL
+──────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-d1 { transition-delay: .08s; }
+.reveal-d2 { transition-delay: .16s; }
+.reveal-d3 { transition-delay: .24s; }
+.reveal-d4 { transition-delay: .32s; }
+.reveal-d5 { transition-delay: .40s; }
+.reveal-d6 { transition-delay: .48s; }
+
+/* ────────────────────────────────────────────────────
+   NAV
+──────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 24px rgba(13,29,56,0.10); }
+.nav-inner {
+  max-width: 1060px; margin: 0 auto; padding: 0 24px;
+  height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--navy); }
+.nav-logo span { color: var(--blue); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a { font-size: 13.5px; font-weight: 500; color: var(--slate); transition: color .2s; }
+.nav-links a:hover { color: var(--navy); }
+.nav-cta { padding: 10px 24px !important; font-size: 13px !important; }
+
+/* ────────────────────────────────────────────────────
+   HERO
+──────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #1a3464 100%);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 0 80px;
+  position: relative; overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+#hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-lt) 30%, var(--gold) 50%, var(--gold-lt) 70%, transparent 100%);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 900px; margin: 0 auto; padding: 0 24px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold-lt); margin-bottom: 28px;
+  animation: fadeUp .6s ease both;
+}
+.hero-badge-dot { width: 7px; height: 7px; background: var(--gold-lt); border-radius: 50%; }
+.hero-h1 {
+  font-size: clamp(38px, 6vw, 62px);
+  color: var(--white); max-width: 820px;
+  margin-bottom: 22px; letter-spacing: -0.01em;
+  animation: fadeUp .65s .10s ease both;
+}
+.hero-h1 em { font-style: italic; color: var(--gold-lt); }
+.hero-sub {
+  font-size: clamp(15px, 2vw, 18px);
+  color: rgba(255,255,255,0.64);
+  max-width: 520px; line-height: 1.72; margin-bottom: 42px;
+  animation: fadeUp .65s .20s ease both;
+}
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp .65s .30s ease both;
+}
+.hero-stats {
+  display: flex; gap: 0; flex-wrap: wrap;
+  margin-top: 72px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  padding-top: 40px;
+  animation: fadeUp .65s .40s ease both;
+}
+.hero-stat {
+  flex: 1; min-width: 120px;
+  padding: 0 32px 0 0;
+  border-right: 1px solid rgba(255,255,255,0.10);
+  margin-right: 32px;
+}
+.hero-stat:last-child { border-right: none; margin-right: 0; }
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px; color: var(--white); line-height: 1;
+  display: block; margin-bottom: 5px;
+}
+.stat-num sup { font-size: 20px; vertical-align: super; }
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ────────────────────────────────────────────────────
+   PROBLEM
+──────────────────────────────────────────────────── */
+#problem { background: var(--mist); }
+#problem .section-title { color: var(--navy); }
+#problem .section-sub { color: var(--sub); }
+#problem .lbl { color: var(--blue); }
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 44px;
+}
+.problem-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: box-shadow .25s, transform .25s;
+  position: relative; overflow: hidden;
+}
+.problem-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+}
+.problem-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.prob-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 44px; font-weight: 700;
+  color: var(--mist2);
+  line-height: 1; margin-bottom: 14px;
+  letter-spacing: -2px;
+}
+.prob-icon-wrap {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-bdr);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.prob-icon-wrap svg { width: 20px; height: 20px; stroke: var(--gold); }
+.problem-card h4 { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--navy); margin-bottom: 10px; }
+.problem-card p { font-size: 13.5px; color: var(--sub); line-height: 1.68; }
+
+/* ────────────────────────────────────────────────────
+   INSTRUCTORS
+──────────────────────────────────────────────────── */
+#instructors { background: var(--white); }
+.dual-bar {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 18px 24px;
+  display: flex; align-items: center; gap: 18px;
+  margin-top: 18px; margin-bottom: 44px;
+}
+.dual-bar-icon { font-size: 24px; flex-shrink: 0; }
+.dual-bar p { font-size: 14px; color: rgba(255,255,255,0.70); line-height: 1.65; }
+.dual-bar p strong { color: var(--gold-lt); font-weight: 700; }
+
+.instructors-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.instructor-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow .25s, transform .25s;
+}
+.instructor-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.ic-top-bar { height: 5px; }
+.ic-top-bar--blue { background: linear-gradient(90deg, var(--blue), var(--blue-lt)); }
+.ic-top-bar--navy { background: linear-gradient(90deg, var(--navy), var(--navy-mid)); }
+.ic-header {
+  padding: 24px 28px 20px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.ic-avatar {
+  width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--white);
+}
+.ic-avatar--blue { background: linear-gradient(135deg, var(--blue-lt), var(--blue)); box-shadow: 0 4px 18px rgba(31,78,153,0.32); }
+.ic-avatar--navy { background: linear-gradient(135deg, var(--navy-mid), var(--navy)); box-shadow: 0 4px 18px rgba(13,29,56,0.28); }
+.ic-name { font-family: 'DM Serif Display', serif; font-size: 21px; color: var(--navy); margin-bottom: 5px; }
+.ic-cred { font-size: 13px; color: var(--sub); line-height: 1.55; }
+.ic-role-tag {
+  display: inline-block; margin-top: 7px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
+  padding: 3px 12px; border-radius: 50px;
+}
+.irt--blue { background: var(--blue-pale); color: var(--blue); }
+.irt--navy { background: var(--mist2); color: var(--slate); }
+.ic-quote {
+  padding: 0 28px 28px;
+}
+.ic-quote-inner {
+  padding: 18px 20px;
+  border-radius: 10px;
+  font-size: 14px; font-style: italic; color: var(--slate); line-height: 1.72;
+  position: relative;
+}
+.ic-quote-inner--blue { background: var(--blue-pale); }
+.ic-quote-inner--navy { background: var(--mist); }
+.ic-quote-inner::before {
+  content: '\201C';
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px; color: var(--blue); opacity: 0.15;
+  position: absolute; top: 2px; left: 10px; line-height: 1;
+}
+.ic-quote-inner p { padding-left: 22px; }
+.ic-quote-attr {
+  font-style: normal; font-size: 12px; font-weight: 700;
+  margin-top: 10px; padding-left: 22px;
+}
+.iqa--blue { color: var(--blue); }
+.iqa--navy { color: var(--navy-mid); }
+
+/* ────────────────────────────────────────────────────
+   PROGRAMS (TOGGLE COMPARISON)
+──────────────────────────────────────────────────── */
+#programs { background: var(--mist); }
+.program-toggle {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; margin: 32px 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 5px;
+  width: fit-content; margin: 32px auto;
+}
+.toggle-btn {
+  padding: 10px 32px; border-radius: 50px; border: none; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600;
+  transition: background .2s, color .2s, box-shadow .2s;
+  background: transparent; color: var(--sub);
+}
+.toggle-btn.active--blue { background: var(--blue); color: var(--white); box-shadow: 0 3px 14px rgba(31,78,153,0.30); }
+.toggle-btn.active--navy { background: var(--navy); color: var(--white); box-shadow: 0 3px 14px rgba(13,29,56,0.22); }
+
+.program-panel { display: none; }
+.program-panel.active { display: block; }
+
+.prog-header {
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 36px 44px;
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+}
+.prog-header--blue { background: linear-gradient(135deg, var(--blue) 0%, var(--blue-lt) 100%); }
+.prog-header--navy { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); }
+.prog-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 8px; }
+.prog-name { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--white); margin-bottom: 6px; }
+.prog-tagline { font-size: 14px; color: rgba(255,255,255,0.62); }
+.prog-price-box {
+  background: rgba(0,0,0,0.20); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 12px; padding: 16px 24px; text-align: center; flex-shrink: 0;
+}
+.prog-price { font-family: 'DM Serif Display', serif; font-size: 40px; color: var(--white); line-height: 1; }
+.prog-price-note { font-size: 11px; color: rgba(255,255,255,0.50); margin-top: 4px; line-height: 1.5; }
+
+.prog-body {
+  background: var(--white);
+  border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 36px 44px;
+}
+.prog-sessions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;
+}
+.sess-card {
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.sess-head {
+  padding: 12px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sess-head--blue { background: var(--blue); }
+.sess-head--gold { background: var(--gold); }
+.sess-head h4 { font-size: 14px; font-weight: 700; color: var(--white); }
+.sess-head span { font-size: 12px; color: rgba(255,255,255,0.72); background: rgba(0,0,0,0.15); padding: 3px 11px; border-radius: 50px; }
+.sess-body { padding: 14px 18px; font-size: 13.5px; color: var(--sub); line-height: 1.65; background: var(--white); }
+
+.prog-divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+/* Phase timeline */
+.phases-label { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sub); margin-bottom: 20px; }
+.timeline {
+  display: flex; align-items: flex-start;
+  position: relative;
+  padding-bottom: 8px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 20px; left: 20px; right: 20px; height: 2px;
+  background: var(--border); z-index: 0;
+}
+.tl-step { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+.tl-dot {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--white);
+  margin-bottom: 10px;
+}
+.tl-dot--blue { background: var(--blue); box-shadow: 0 4px 14px rgba(31,78,153,0.35); }
+.tl-dot--navy { background: var(--navy); box-shadow: 0 4px 14px rgba(13,29,56,0.25); }
+.tl-dot--gold { background: var(--gold); box-shadow: 0 4px 14px rgba(196,136,46,0.35); }
+.tl-title { font-size: 12px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.3; margin-bottom: 4px; }
+.tl-sub { font-size: 11px; color: var(--sub); text-align: center; line-height: 1.45; }
+
+.prog-includes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; margin-top: 28px;
+}
+.inc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--text); padding: 3px 0; }
+.inc-item::before { content: '✓'; color: var(--blue); font-weight: 800; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+.prog-cta-row { margin-top: 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.prog-cta-note { font-size: 12px; color: var(--sub); }
+
+/* ────────────────────────────────────────────────────
+   TESTIMONIALS
+──────────────────────────────────────────────────── */
+#testimonials { background: var(--mist); }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px; margin-top: 40px;
+}
+.tcard {
+  background: var(--white);
+  border-radius: var(--radius); padding: 22px 20px 18px;
+  border-top: 3px solid transparent;
+  display: flex; flex-direction: column;
+  transition: box-shadow .25s, transform .25s;
+  border: 1px solid var(--border);
+  border-top-width: 3px;
+}
+.tcard:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.tcard--blue { border-top-color: var(--blue); }
+.tcard--navy { border-top-color: var(--navy-mid); }
+.tcard--gold { border-top-color: var(--gold); }
+.tcard-text {
+  font-size: 13.5px; font-style: italic; color: var(--slate);
+  line-height: 1.72; flex: 1; margin-bottom: 18px;
+}
+.tcard-footer {
+  display: flex; align-items: center; gap: 11px;
+  border-top: 1px solid var(--border); padding-top: 14px;
+}
+.t-av {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  font-family: 'DM Serif Display', serif; font-size: 13px;
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+}
+.t-av--blue { background: var(--blue); }
+.t-av--navy { background: var(--navy); }
+.t-av--gold { background: var(--gold); }
+.t-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+.t-meta { font-size: 11px; color: var(--sub); margin-top: 1px; }
+
+/* ────────────────────────────────────────────────────
+   HOW IT WORKS
+──────────────────────────────────────────────────── */
+#how { background: var(--navy); }
+#how .lbl { color: var(--gold-lt); }
+#how .section-title { color: var(--white); }
+#how .section-sub { color: rgba(255,255,255,0.58); }
+
+.principles-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); overflow: hidden;
+  margin-top: 44px;
+}
+.principle {
+  background: rgba(255,255,255,0.04);
+  padding: 32px 28px;
+  transition: background .25s;
+}
+.principle:hover { background: rgba(255,255,255,0.08); }
+.principle-icon { font-size: 32px; margin-bottom: 16px; }
+.principle-title { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--white); margin-bottom: 12px; }
+.principle-body { font-size: 14px; color: rgba(255,255,255,0.58); line-height: 1.72; }
+
+/* ────────────────────────────────────────────────────
+   SMALL BATCH
+──────────────────────────────────────────────────── */
+#batch { background: var(--mist); }
+.batch-layout {
+  display: grid; grid-template-columns: 220px 1fr; gap: 48px; align-items: center;
+  margin-top: 44px;
+}
+.batch-visual {
+  text-align: center;
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+}
+.batch-num-big {
+  font-family: 'DM Serif Display', serif;
+  font-size: 100px; line-height: 1; color: var(--gold); display: block;
+}
+.batch-num-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.45); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 8px; }
+.batch-seats { display: flex; gap: 8px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.seat-pip {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--gold); transition: transform .2s;
+}
+.seat-pip:hover { transform: scale(1.4); }
+.seat-pip--empty { background: rgba(255,255,255,0.15); }
+
+.batch-points { display: flex; flex-direction: column; gap: 14px; }
+.batch-pt {
+  display: flex; gap: 16px; align-items: flex-start;
+  background: var(--mist);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.batch-pt-icon {
+  width: 36px; height: 36px; border-radius: 9px;
+  background: #fdf3e0;
+  border: 1px solid rgba(201,168,76,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.batch-pt-text h4 { font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+.batch-pt-text p { font-size: 13px; color: var(--sub); line-height: 1.60; }
+
+/* ────────────────────────────────────────────────────
+   COMPARE TABLE (SIDE BY SIDE)
+──────────────────────────────────────────────────── */
+#compare { background: var(--white); }
+.compare-table-wrap { margin-top: 44px; overflow-x: auto; }
+.compare-table {
+  width: 100%; border-collapse: collapse;
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.ct-col-head { text-align: center; padding: 22px 28px 18px; }
+.ct-col-head--blue { background: var(--blue); }
+.ct-col-head--navy { background: var(--navy); }
+.ct-col-head h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--white); margin-bottom: 8px; }
+.ct-price { display: inline-block; background: var(--gold); color: var(--white); font-size: 15px; font-weight: 700; padding: 4px 18px; border-radius: 50px; }
+.ct-dur { font-size: 11px; color: rgba(255,255,255,0.52); margin-top: 6px; letter-spacing: 0.04em; }
+.ct-spacer-head { width: 200px; background: var(--white); }
+.ct-row-lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--sub); padding: 14px 20px 14px 0;
+  border-bottom: 1px solid var(--border); vertical-align: middle;
+  background: var(--white); width: 200px;
+}
+.ct-cell {
+  text-align: center; padding: 13px 24px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px; color: var(--text); vertical-align: middle; line-height: 1.55;
+}
+.ct-cell--blue { background: rgba(232,240,252,0.40); }
+.ct-cell--navy { background: rgba(242,245,251,0.55); }
+.ct-row:last-child .ct-row-lbl,
+.ct-row:last-child .ct-cell { border-bottom: none; }
+.ct-cell strong { display: block; font-size: 16px; font-weight: 700; color: var(--navy); }
+.ct-cell .ct-sub { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+.ct-cell ul { list-style: none; text-align: left; display: inline-block; }
+.ct-cell ul li { font-size: 12.5px; color: var(--slate); padding: 3px 0 3px 18px; position: relative; }
+.ct-cell ul li::before { content: '✓'; position: absolute; left: 0; color: var(--blue); font-weight: 800; font-size: 12px; }
+.ct-alt .ct-row-lbl,
+.ct-alt .ct-cell { background: var(--mist); }
+.ct-alt .ct-cell--blue { background: rgba(200,218,252,0.35); }
+.ct-alt .ct-cell--navy { background: rgba(224,230,244,0.60); }
+
+/* ────────────────────────────────────────────────────
+   FINAL CTA
+──────────────────────────────────────────────────── */
+#enroll {
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-mid) 55%, #1e3a6e 100%);
+  padding: 112px 0;
+  position: relative; overflow: hidden;
+}
+#enroll::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+#enroll::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-lt), var(--gold), var(--gold-lt), transparent);
+}
+.enroll-inner {
+  position: relative; z-index: 2;
+  max-width: 700px; margin: 0 auto; padding: 0 24px;
+  text-align: center;
+}
+.enroll-inner h2 { font-size: clamp(30px, 5vw, 46px); color: var(--white); margin-bottom: 18px; }
+.enroll-inner h2 em { font-style: italic; color: var(--gold-lt); }
+.enroll-inner > p { font-size: 16px; color: rgba(255,255,255,0.60); line-height: 1.72; margin-bottom: 28px; }
+.enroll-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.enroll-note { font-size: 12px; color: rgba(255,255,255,0.32); margin-top: 20px; }
+
+/* ────────────────────────────────────────────────────
+   DESMOS DEMO
+──────────────────────────────────────────────────── */
+#desmos-demo { background: var(--navy); }
+#desmos-demo .section-title { color: var(--white); }
+#desmos-demo .section-sub { color: rgba(255,255,255,0.55); }
+#desmos-demo .lbl { color: var(--gold); }
+.demo-card {
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow: hidden;
+  margin-top: 40px;
+}
+.demo-tabs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.demo-tab {
+  padding: 18px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: transparent; color: rgba(255,255,255,0.35);
+  border: none; cursor: pointer; transition: background .2s, color .2s;
+}
+.demo-tab:first-child { border-right: 1px solid rgba(255,255,255,0.10); }
+.demo-tab.tab--active-red { background: rgba(239,68,68,0.12); color: #fca5a5; }
+.demo-tab.tab--active-green { background: rgba(52,211,153,0.1); color: #6ee7b7; }
+.demo-body { padding: 32px 36px; }
+.demo-question {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 10px; padding: 18px 22px;
+  font-size: 14px; color: rgba(255,255,255,0.85); font-family: monospace;
+  text-align: center; line-height: 1.8; margin-bottom: 28px;
+}
+.demo-question strong { display: block; font-family: 'DM Sans', sans-serif; font-size: 14.5px; color: rgba(255,255,255,0.6); margin-bottom: 10px; font-style: normal; font-weight: 400; }
+.demo-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 700; padding: 6px 14px;
+  border-radius: 100px; margin-bottom: 18px;
+}
+.demo-badge--red { background: rgba(239,68,68,0.15); color: #fca5a5; }
+.demo-badge--green { background: rgba(52,211,153,0.12); color: #6ee7b7; }
+.demo-badge-dot { width: 8px; height: 8px; border-radius: 50%; }
+.demo-badge--red .demo-badge-dot { background: #f87171; }
+.demo-badge--green .demo-badge-dot { background: #34d399; }
+.demo-steps {
+  list-style: decimal; padding-left: 20px;
+  background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 10px; padding: 20px 20px 20px 38px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.demo-steps li { font-size: 13.5px; color: rgba(255,255,255,0.65); font-family: monospace; line-height: 1.6; }
+.demo-error-note { font-size: 12px; color: #fca5a5; font-style: italic; margin-top: 12px; }
+.demo-desmos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.demo-protocol {
+  background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 10px; padding: 20px;
+  font-size: 13.5px; color: rgba(255,255,255,0.7); line-height: 1.7;
+}
+.demo-protocol strong { color: var(--white); display: block; margin-bottom: 8px; }
+.demo-protocol ul { padding-left: 18px; margin-top: 8px; }
+.demo-protocol li { font-family: monospace; margin-bottom: 4px; }
+.demo-protocol .demo-answer { margin-top: 16px; font-weight: 700; color: var(--white); font-size: 14px; }
+.demo-protocol .demo-answer span { color: var(--gold); text-decoration: underline; }
+.demo-graph {
+  background: #050e1c; border-radius: 10px; border: 1px solid #1e3a5f;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; min-height: 200px; padding: 12px;
+}
+.demo-graph-label { position: absolute; top: 10px; left: 12px; font-size: 9px; color: #4a8fd4; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; }
+.demo-graph-note { position: absolute; bottom: 8px; right: 10px; font-size: 9px; color: rgba(255,255,255,0.25); }
+@media (max-width: 720px) {
+  .demo-desmos-grid { grid-template-columns: 1fr; }
+  .demo-body { padding: 22px 18px; }
+}
+
+/* ────────────────────────────────────────────────────
+   MASTERCLASS CARD (inside enroll)
+──────────────────────────────────────────────────── */
+.masterclass-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(240,196,90,0.30);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin: 0 auto 36px;
+  max-width: 520px;
+  text-align: left;
+  position: relative;
+}
+.masterclass-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+}
+.mc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
+}
+.mc-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--white); }
+.mc-price {
+  font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--gold-lt);
+  line-height: 1;
+}
+.mc-price span { font-family: 'Outfit', sans-serif; font-size: 12px; color: rgba(255,255,255,0.40); font-weight: 400; margin-left: 4px; }
+.mc-desc { font-size: 13.5px; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.6; }
+.mc-bullets {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px 16px; list-style: none;
+}
+.mc-bullets li {
+  font-size: 13px; color: rgba(255,255,255,0.72);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.mc-bullets li::before {
+  content: '✓';
+  color: var(--gold-lt); font-weight: 800; font-size: 12px; flex-shrink: 0; margin-top: 2px;
+}
+.mc-note {
+  font-size: 11.5px; color: rgba(255,255,255,0.32);
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-style: italic;
+}
+.enroll-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 auto 32px; max-width: 520px;
+}
+.enroll-divider::before, .enroll-divider::after {
+  content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.10);
+}
+.enroll-divider span { font-size: 11px; color: rgba(255,255,255,0.28); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 480px) {
+  .mc-bullets { grid-template-columns: 1fr; }
+  .masterclass-card { padding: 22px 20px; }
+}
+
+/* ────────────────────────────────────────────────────
+   FOOTER
+──────────────────────────────────────────────────── */
+footer {
+  background: var(--navy); padding: 32px 24px;
+  text-align: center;
+}
+footer p { font-size: 12.5px; color: rgba(255,255,255,0.32); }
+footer a { color: rgba(255,255,255,0.45); text-decoration: underline; }
+footer a:hover { color: var(--gold-lt); }
+
+/* ────────────────────────────────────────────────────
+   ANIMATIONS
+──────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ────────────────────────────────────────────────────
+   MOBILE
+──────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .problem-grid, .instructors-grid, .principles-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .batch-layout { grid-template-columns: 1fr; }
+  .batch-visual { order: -1; }
+  .batch-num-big { font-size: 80px; }
+  .prog-sessions { grid-template-columns: 1fr; }
+  .prog-includes { grid-template-columns: 1fr; }
+  .hero-stats { gap: 0; }
+  .hero-stat { min-width: 50%; margin-right: 0; padding-right: 0; border-right: none; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.10); }
+  .prog-header { flex-direction: column; }
+  section { padding: 64px 0; }
+  .enroll-btns { flex-direction: column; align-items: center; }
+  .timeline { overflow-x: auto; padding-bottom: 12px; }
+}
+@media (max-width: 480px) {
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────── -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">SAT<span>OS</span></a>
+    <div class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#how-we-teach">How We Teach</a>
+      <a href="#instructors">Instructors</a>
+      <a href="#testimonials">Students</a>
+      <a class="btn btn--gold nav-cta" href="https://form.typeform.com/to/WQJIYurB" target="_blank">Apply Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="hero-badge-dot"></div>Founding Cohort · Summer 2026 · 6 Seats Per Batch</div>
+    <h1 class="hero-h1">Your student knows the math.<br><em>Let's make the SAT show it.</em></h1>
+    <p class="hero-sub">Two structured SAT Math programs taught in small groups of six. Live online. Built around how the SAT actually thinks — not just what it covers.</p>
+    <div class="hero-btns">
+      <a class="btn btn--gold" href="https://form.typeform.com/to/WQJIYurB" target="_blank">Apply Now →</a>
+      <a class="btn btn--ghost" href="#programs">View Programs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-num">6</span><span class="stat-label">Students Max</span></div>
+      <div class="hero-stat"><span class="stat-num">2</span><span class="stat-label">Expert Instructors</span></div>
+      <div class="hero-stat"><span class="stat-num">12 or 18</span><span class="stat-label">Group Sessions</span></div>
+      <div class="hero-stat"><span class="stat-num">2</span><span class="stat-label">Programs Available</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM ──────────────────────────────────────── -->
+<section id="problem">
+  <div class="container">
+    <span class="lbl reveal">The Real Challenge</span>
+    <h2 class="section-title reveal reveal-d1">Why students struggle on the SAT —<br>even when they know the math</h2>
+    <p class="section-sub reveal reveal-d2">Most students have studied everything the SAT covers. The gap isn't knowledge — it's execution under exam pressure.</p>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-d1">
+        <div class="prob-num">01</div>
+        <div class="prob-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h4>Time runs out</h4>
+        <p>Solving the right way but slowly still costs points. Speed and accuracy have to work together.</p>
+      </div>
+      <div class="problem-card reveal reveal-d2">
+        <div class="prob-num">02</div>
+        <div class="prob-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor"/><circle cx="12" cy="12" r="10"/></svg>
+        </div>
+        <h4>Questions look unfamiliar</h4>
+        <p>The SAT wraps known concepts in new setups. Students who know the math still freeze when the framing changes.</p>
+      </div>
+      <div class="problem-card reveal reveal-d3">
+        <div class="prob-num">03</div>
+        <div class="prob-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </div>
+        <h4>The same errors repeat</h4>
+        <p>Without a system to study mistakes, more practice just reinforces the same patterns. Effort alone doesn't fix this.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SMALL BATCH ───────────────────────────────────── -->
+<section id="batch">
+  <div class="container">
+    <span class="lbl reveal">Batch Size</span>
+    <h2 class="section-title reveal reveal-d1">Why we cap every batch at six</h2>
+    <div class="batch-layout">
+      <div class="batch-visual reveal">
+        <span class="batch-num-big">6</span>
+        <span class="batch-num-label">Students Per Batch</span>
+        <div class="batch-seats">
+          <div class="seat-pip"></div>
+          <div class="seat-pip"></div>
+          <div class="seat-pip"></div>
+          <div class="seat-pip"></div>
+          <div class="seat-pip seat-pip--empty"></div>
+          <div class="seat-pip seat-pip--empty"></div>
+        </div>
+      </div>
+      <div class="batch-points">
+        <div class="batch-pt reveal reveal-d1">
+          <div class="batch-pt-icon">🔍</div>
+          <div class="batch-pt-text">
+            <h4>Individual attention is built in</h4>
+            <p>Six students means the instructor sees every student's reasoning in real time — and corrects it before it becomes a habit.</p>
+          </div>
+        </div>
+        <div class="batch-pt reveal reveal-d2">
+          <div class="batch-pt-icon">💬</div>
+          <div class="batch-pt-text">
+            <h4>Real discussion, not passive watching</h4>
+            <p>Students ask questions, hear different approaches, and see the same problem solved multiple ways. That's what builds flexible thinking.</p>
+          </div>
+        </div>
+        <div class="batch-pt reveal reveal-d3">
+          <div class="batch-pt-icon">📌</div>
+          <div class="batch-pt-text">
+            <h4>Natural accountability</h4>
+            <p>In a small group, preparation becomes personal. Students show up ready — and that consistency across every session is what drives results.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INSTRUCTORS ──────────────────────────────────── -->
+<section id="instructors">
+  <div class="container">
+    <span class="lbl reveal">Your Instructors</span>
+    <h2 class="section-title reveal reveal-d1">Two experts.<br>One cohesive system.</h2>
+    <div class="dual-bar reveal reveal-d2">
+      <div class="dual-bar-icon">🎓</div>
+      <p>With 6+ years of experience each in US high school math and SAT prep, Dharmik and Mahendra bring complementary perspectives on strategy, problem-solving, and building exam confidence — everything that actually moves scores.</p>
+    </div>
+    <div class="instructors-grid">
+      <div class="instructor-card reveal reveal-d1">
+        <div class="ic-top-bar ic-top-bar--blue"></div>
+        <div class="ic-header">
+          <div class="ic-avatar ic-avatar--blue">D</div>
+          <div>
+            <div class="ic-name">Dharmik Chokshi</div>
+            <div class="ic-cred">6+ years · US HS Math<br>Algebra 1 through Calculus & AP<br>Problem-solving & SAT specialist</div>
+          </div>
+        </div>
+        <div class="ic-quote">
+          <div class="ic-quote-inner ic-quote-inner--blue">
+            <p>"I don't teach students to find the right answer — I teach them to ask the right questions. That shift alone changes how they approach every problem. And the right Desmos techniques can cut solving time on a third of the paper."</p>
+            <div class="ic-quote-attr iqa--blue">— Dharmik Chokshi</div>
+          </div>
+        </div>
+      </div>
+      <div class="instructor-card reveal reveal-d2">
+        <div class="ic-top-bar ic-top-bar--navy"></div>
+        <div class="ic-header">
+          <div class="ic-avatar ic-avatar--navy">M</div>
+          <div>
+            <div class="ic-name">Mahendra Nerella</div>
+            <div class="ic-cred">6+ years · US HS Math educator<br>Exam mindset · Strategy development<br>SAT Math specialist</div>
+          </div>
+        </div>
+        <div class="ic-quote">
+          <div class="ic-quote-inner ic-quote-inner--navy">
+            <p>"Exam confidence isn't just about knowing the math. I show students two or three ways to reach the same answer — so when one path feels stuck, they already have another. That is the mindset that holds up under pressure."</p>
+            <div class="ic-quote-attr iqa--navy">— Mahendra Nerella</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW WE TEACH (PHILOSOPHY CARDS) ──────────────── -->
+<section id="how-we-teach" style="background: var(--navy); padding-bottom: 0;">
+  <div class="container">
+    <span class="lbl lbl--white reveal">Teaching Philosophy</span>
+    <h2 class="section-title reveal reveal-d1" style="color:var(--white);">How we actually teach</h2>
+    <p class="section-sub reveal reveal-d2" style="color:rgba(255,255,255,0.58);">Both programs share the same core teaching approach. Here is what drives every session.</p>
+
+    <div class="principles-grid reveal reveal-d3" style="margin-top:44px;">
+      <div class="principle">
+        <div class="principle-icon">🎯</div>
+        <div class="principle-title">Ask the Right Questions</div>
+        <div class="principle-body">Most SAT errors happen before the first calculation — students misread what the question is actually testing. Every session trains students to identify the question type and choose a strategy before touching anything.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-icon">🧮</div>
+        <div class="principle-title">Desmos as a Real Tool</div>
+        <div class="principle-body">The digital SAT allows Desmos for the entire math section. Students who know sliders, regression, exported points, and graphical shortcuts solve in seconds what others solve in minutes. We teach this deliberately.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-icon">📋</div>
+        <div class="principle-title">Errors Are Data</div>
+        <div class="principle-body">Every wrong answer is studied, not just corrected. Students maintain a structured error log across the program — categorizing mistakes by type, topic, and pattern. Over time this becomes their most useful study resource.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DESMOS DEMO ────────────────────────────────── -->
+<section id="desmos-demo">
+  <div class="container">
+    <h2 class="section-title reveal reveal-d1">Manual algebra vs. Desmos.</h2>
+    <p class="section-sub reveal reveal-d2">The Digital SAT puts a full graphing calculator in your student's hands for every math question. Most students barely use it. We teach them to use it as a precision weapon — turning 3-minute problems into 12-second ones.</p>
+
+    <div class="demo-card reveal reveal-d3">
+      <!-- Tabs -->
+      <div class="demo-tabs">
+        <button class="demo-tab" id="tab-manual" onclick="showDemoTab('manual')">
+          ✏️ &nbsp; Traditional Method
+        </button>
+        <button class="demo-tab tab--active-green" id="tab-desmos" onclick="showDemoTab('desmos')">
+          🚀 &nbsp; SATOS Desmos Strategy
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="demo-body">
+        <!-- Question (always visible) -->
+        <div class="demo-question">
+          <strong>Find the sum of all x-coordinates of the solutions to the system:</strong>
+          y = x² − 4x + 7<br>y = 3x − 1
+        </div>
+
+        <!-- Manual View -->
+        <div id="demo-view-manual" style="display:none;">
+          <div class="demo-badge demo-badge--red">
+            <div class="demo-badge-dot"></div>
+            Time required: 150 – 180 seconds &nbsp;·&nbsp; Risk of error: High
+          </div>
+          <ol class="demo-steps">
+            <li>Set equations equal: x² − 4x + 7 = 3x − 1</li>
+            <li>Subtract 3x from both sides: x² − 7x + 7 = −1</li>
+            <li>Add 1 to both sides: x² − 7x + 8 = 0</li>
+            <li>Doesn't factor cleanly → switch to Quadratic Formula: x = [−b ± √(b²−4ac)] / 2a</li>
+            <li>Substitute: x = [7 ± √(49 − 32)] / 2</li>
+            <li>Simplify discriminant: x = [7 ± √17] / 2</li>
+            <li>Two roots: x₁ = (7 + √17)/2 and x₂ = (7 − √17)/2</li>
+            <li>Add roots: (7 + √17)/2 + (7 − √17)/2 = 14/2 = <strong>7</strong></li>
+          </ol>
+          <p class="demo-error-note">A single sign slip at any of these 8 steps sends your student to the wrong trap answer.</p>
+        </div>
+
+        <!-- Desmos View -->
+        <div id="demo-view-desmos">
+          <div class="demo-badge demo-badge--green">
+            <div class="demo-badge-dot"></div>
+            Time required: ~12 seconds &nbsp;·&nbsp; Risk of error: Extremely low
+          </div>
+          <div class="demo-desmos-grid">
+            <div class="demo-protocol">
+              <strong>SATOS Desmos Protocol:</strong>
+              Type both equations into Desmos. Tap the two intersection points displayed on screen instantly:
+              <ul>
+                <li>Point A: (1.438, 3.315)</li>
+                <li>Point B: (5.562, 15.685)</li>
+              </ul>
+              <div class="demo-answer">1.438 + 5.562 = <span>7 ✓</span></div>
+            </div>
+            <div class="demo-graph">
+              <div class="demo-graph-label">Desmos · Simulated View</div>
+              <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;max-height:170px;">
+                <!-- Grid lines -->
+                <line x1="0" y1="100" x2="200" y2="100" stroke="#1e3a5f" stroke-width="1"/>
+                <line x1="67" y1="0" x2="67" y2="200" stroke="#1e3a5f" stroke-width="1"/>
+                <!-- Parabola (blue) -->
+                <path d="M 20 20 Q 88 190 170 30" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Linear (gold) -->
+                <line x1="15" y1="168" x2="185" y2="22" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Intersection dots -->
+                <circle cx="58" cy="126" r="5.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="132" cy="62" r="5.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+                <!-- Labels -->
+                <text x="35" y="123" font-size="8" fill="#ef9999" font-family="monospace">(1.44, 3.32)</text>
+                <text x="135" y="59" font-size="8" fill="#ef9999" font-family="monospace">(5.56, 15.69)</text>
+              </svg>
+              <div class="demo-graph-note">Intersections shown instantly</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROGRAMS ─────────────────────────────────────── -->
+<section id="programs">
+  <div class="container">
+    <span class="lbl reveal">Programs</span>
+    <h2 class="section-title reveal reveal-d1">Two programs,<br>one clear path forward</h2>
+    <p class="section-sub reveal reveal-d2">Choose based on how much time your student has before their target SAT date and how deep you want the preparation to go.</p>
+
+    <!-- Toggle -->
+    <div class="program-toggle reveal reveal-d3">
+      <button class="toggle-btn active--blue" onclick="switchProgram('accelerator', this)">SATOS Accelerator</button>
+      <button class="toggle-btn" onclick="switchProgram('blueprint', this)">SATOS Blueprint</button>
+    </div>
+
+    <!-- Accelerator Panel -->
+    <div class="program-panel active" id="panel-accelerator">
+      <div class="prog-header prog-header--blue">
+        <div>
+          <div class="prog-tag">Program 01</div>
+          <div class="prog-name">SATOS Accelerator</div>
+          <div class="prog-tagline">Focused, efficient prep for students with an upcoming SAT date</div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill pill--white">14 Sessions Total</span>
+            <span class="pill pill--white">12 Group + 2 Live Doubt</span>
+            <span class="pill pill--white">Max 6 Students</span>
+          </div>
+        </div>
+      </div>
+      <div class="prog-body">
+        <div class="prog-sessions">
+          <div class="sess-card">
+            <div class="sess-head sess-head--blue">
+              <h4>12 Group Learning Sessions</h4>
+            </div>
+            <div class="sess-body">Live online sessions led by Dharmik. Interactive problem solving — every student works problems out loud, asks questions freely, and sees multiple approaches. No passive observers in a group of six.</div>
+          </div>
+          <div class="sess-card">
+            <div class="sess-head sess-head--gold">
+              <h4>2 Live Doubt Sessions</h4>
+            </div>
+            <div class="sess-body">Dedicated sessions to clear doubts, revisit tricky concepts, and work through any problems that came up between group sessions. Focused entirely on what you need.</div>
+          </div>
+        </div>
+        <hr class="prog-divider"/>
+        <div class="phases-label">4-PHASE PROGRAM JOURNEY</div>
+        <div class="timeline">
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--blue">1</div>
+            <div class="tl-title">Foundations Reset</div>
+            <div class="tl-sub">Gaps · Concepts · Notation</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--blue">2</div>
+            <div class="tl-title">Strategy & Desmos</div>
+            <div class="tl-sub">Mastery · Shortcuts · Patterns</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--blue">3</div>
+            <div class="tl-title">Hard Problem Lab</div>
+            <div class="tl-sub">Advanced · Error Analysis · Timed</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--gold">4</div>
+            <div class="tl-title">Exam Simulation</div>
+            <div class="tl-sub">Full Test · Review · Roadmap</div>
+          </div>
+        </div>
+        <hr class="prog-divider"/>
+        <div class="lbl" style="margin-bottom:16px;">What's Included</div>
+        <div class="prog-includes">
+          <div class="inc-item">SAT Math topic review — all tested areas</div>
+          <div class="inc-item">Desmos mastery, sliders & shortcuts</div>
+          <div class="inc-item">Medium & hard exam-style problems</div>
+          <div class="inc-item">Strategy frameworks & pattern recognition</div>
+          <div class="inc-item">Structured between-session practice</div>
+          <div class="inc-item">Error-analysis tracking system</div>
+          <div class="inc-item">Full-length SAT Math simulation</div>
+          <div class="inc-item">Personal exam-day roadmap</div>
+        </div>
+        <div class="prog-cta-row">
+          <span class="prog-cta-note">6 seats only · Summer 2026 · We'll follow up personally</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blueprint Panel -->
+    <div class="program-panel" id="panel-blueprint">
+      <div class="prog-header prog-header--navy">
+        <div>
+          <div class="prog-tag">Program 02</div>
+          <div class="prog-name">SATOS Blueprint</div>
+          <div class="prog-tagline">Deeper coverage, more test cycles, a longer arc of real improvement</div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill pill--white">20 Sessions Total</span>
+            <span class="pill pill--white">18 Group + 2 Live Doubt</span>
+            <span class="pill pill--white">Max 6 Students</span>
+          </div>
+        </div>
+      </div>
+      <div class="prog-body">
+        <div class="prog-sessions">
+          <div class="sess-card">
+            <div class="sess-head sess-head--blue" style="background:var(--navy);">
+              <h4>18 Group Learning Sessions</h4>
+            </div>
+            <div class="sess-body">Deeper topic coverage across all SAT domains. Pacing adapts as the cohort progresses — more time where needed, faster where the group is strong. Concepts revisited at intervals for lasting retention.</div>
+          </div>
+          <div class="sess-card">
+            <div class="sess-head sess-head--gold">
+              <h4>2 Live Doubt Sessions</h4>
+            </div>
+            <div class="sess-body">Dedicated sessions to clear doubts, work through recurring error patterns, and recalibrate strategy. Spaced across the 3-month program for maximum impact.</div>
+          </div>
+        </div>
+        <hr class="prog-divider"/>
+        <div class="phases-label">5-PHASE PROGRAM JOURNEY</div>
+        <div class="timeline">
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--navy">1</div>
+            <div class="tl-title">Foundations Reset</div>
+            <div class="tl-sub">Audit · Gaps · Error Log</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--navy">2</div>
+            <div class="tl-title">Strategy & Desmos</div>
+            <div class="tl-sub">Mastery · Shortcuts · Patterns</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--navy">3</div>
+            <div class="tl-title">Hard Problem Lab</div>
+            <div class="tl-sub">Advanced · Multi-step · Timed</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--navy">4</div>
+            <div class="tl-title">Adaptive Deepening</div>
+            <div class="tl-sub">Revisit · Accuracy · Speed</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-dot tl-dot--gold">5</div>
+            <div class="tl-title">Exam Simulation</div>
+            <div class="tl-sub">2 Tests · Compare · Roadmap</div>
+          </div>
+        </div>
+        <hr class="prog-divider"/>
+        <div class="lbl" style="margin-bottom:16px;">What's Included</div>
+        <div class="prog-includes">
+          <div class="inc-item">Everything in Accelerator</div>
+          <div class="inc-item">Deeper coverage across all SAT domains</div>
+          <div class="inc-item">Adaptive pacing across 3 months</div>
+          <div class="inc-item">Cumulative error tracking & review</div>
+          <div class="inc-item">2 full-length SAT Math simulations</div>
+          <div class="inc-item">Monthly strategy recalibration sessions</div>
+          <div class="inc-item">Comparative test analysis across both simulations</div>
+          <div class="inc-item">Personal exam-day roadmap</div>
+        </div>
+        <div class="prog-cta-row">
+          <span class="prog-cta-note">6 seats only · Summer 2026 · We'll follow up personally</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ─────────────────────────────────── -->
+<section id="testimonials">
+  <div class="container--wide">
+    <div class="container" style="padding:0 24px;">
+      <span class="lbl reveal">Student Voices</span>
+      <h2 class="section-title reveal reveal-d1">What students said<br>after their sessions</h2>
+    </div>
+    <div class="testimonials-grid" style="padding: 0 24px; max-width:1060px; margin: 40px auto 0;">
+      <div class="tcard tcard--blue reveal reveal-d1">
+        <div class="tcard-text">"Learning more about function transformations and then seeing how Desmos simplifies the same questions — that combination made everything click in a way it hadn't before."</div>
+        <div class="tcard-footer">
+          <div class="t-av t-av--blue">R</div>
+          <div><div class="t-name">Rianna Mohindra</div><div class="t-meta">Grade 11</div></div>
+        </div>
+      </div>
+      <div class="tcard tcard--navy reveal reveal-d2">
+        <div class="tcard-text">"The sliders were something I hadn't used properly before. Once you see how they help you find answers directly, and how linear and quadratic regression finds equations, Desmos starts feeling like a completely different tool — and the session moved so much faster."</div>
+        <div class="tcard-footer">
+          <div class="t-av t-av--navy">R</div>
+          <div><div class="t-name">Richa Gawande</div><div class="t-meta">Grade 11</div></div>
+        </div>
+      </div>
+      <div class="tcard tcard--gold reveal reveal-d3">
+        <div class="tcard-text">"The polygon question was something new and genuinely helpful — I hadn't seen that approach before. And the tricks for putting problems into Desmos differently made questions I used to avoid feel a lot more manageable."</div>
+        <div class="tcard-footer">
+          <div class="t-av t-av--gold">M</div>
+          <div><div class="t-name">Mira Asvin</div><div class="t-meta">Grade 11</div></div>
+        </div>
+      </div>
+      <div class="tcard tcard--navy reveal reveal-d4">
+        <div class="tcard-text">"The exporting points feature and the distance, mean, and median shortcut — I had no idea either of those were possible in Desmos. You realize how many SAT questions you can solve that way and it changes how you think about the whole section."</div>
+        <div class="tcard-footer">
+          <div class="t-av t-av--gold">R</div>
+          <div><div class="t-name">Rajal Maheshwari</div><div class="t-meta">Grade 10</div></div>
+        </div>
+      </div>
+      <div class="tcard tcard--blue reveal reveal-d5">
+        <div class="tcard-text">"This was a great lesson — it helped me sharpen how I use Desmos. Doing it together and learning the different ways to put equations in made it way easier to understand than just reading about it."</div>
+        <div class="tcard-footer">
+          <div class="t-av t-av--blue">R</div>
+          <div><div class="t-name">Raisa</div><div class="t-meta">Grade 11</div></div>
+        </div>
+      </div>
+      <div class="tcard tcard--gold reveal reveal-d6">
+        <div class="tcard-text">"The session was really insightful. Regressions were something I hadn't fully understood before. I'll need more practice to keep using Desmos naturally, but I learned a lot — more than I expected from a single class."</div>
+        <div class="tcard-footer">
+          <div class="t-av t-av--gold">R</div>
+          <div><div class="t-name">Rayaan</div><div class="t-meta">Grade 11</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ─────────────────────────────────────── -->
+<section id="enroll">
+  <div class="enroll-inner">
+    <span class="pill pill--gold reveal" style="margin-bottom:22px; display:inline-block;">Summer 2026 · Founding Cohort</span>
+    <h2 class="reveal reveal-d1">Help your student walk into the SAT <em>genuinely prepared</em></h2>
+    <p class="reveal reveal-d2">Fill out the short enrollment form — we'll follow up personally within 24 hours to confirm availability, answer your questions, and help choose the right program.</p>
+
+    <!-- MASTERCLASS ENTRY POINT -->
+    <div class="masterclass-card reveal reveal-d3">
+      <div class="mc-header">
+        <div class="mc-title">Diagnostic Masterclass</div>
+        <div class="mc-price">$50 <span>· one-time</span></div>
+      </div>
+      <p class="mc-desc">Not sure yet? Start here. A 90-minute live session that shows you exactly how our thinking system works — before you commit to a full program.</p>
+      <ul class="mc-bullets">
+        <li>15–20 SAT-style questions</li>
+        <li>Live walkthrough of our thinking system</li>
+        <li>Personal diagnostic report</li>
+        <li>Counts toward full program fee</li>
+      </ul>
+      <p class="mc-note">The $50 fee is credited in full if you join the Accelerator or Blueprint afterward.</p>
+    </div>
+
+    <div class="enroll-divider reveal reveal-d3"><span>or jump straight in</span></div>
+
+    <div class="enroll-btns reveal reveal-d4">
+      <a class="btn btn--gold" href="https://form.typeform.com/to/WQJIYurB">Apply now — Masterclass, Accelerator or Blueprint →</a>
+    </div>
+    <div class="enroll-note reveal reveal-d5">One form · All three options · We'll follow up personally within 24 hours · Summer 2026</div>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────── -->
+<footer>
+  <p>SAT OS &nbsp;·&nbsp; Summer 2026 &nbsp;·&nbsp; Taught by Dharmik Chokshi & Mahendra N.</p>
+</footer>
+
+<script>
+// ── NAV SCROLL ──
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// ── PROGRAM TOGGLE ──
+function switchProgram(name, btn) {
+  // hide all panels
+  document.querySelectorAll('.program-panel').forEach(p => p.classList.remove('active'));
+  // deactivate all buttons
+  document.querySelectorAll('.toggle-btn').forEach(b => {
+    b.classList.remove('active--blue', 'active--navy');
+  });
+  // activate chosen
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'accelerator') {
+    btn.classList.add('active--blue');
+  } else {
+    btn.classList.add('active--navy');
+  }
+}
+
+// ── DESMOS DEMO TOGGLE ──
+function showDemoTab(type) {
+  const manualView = document.getElementById('demo-view-manual');
+  const desmosView = document.getElementById('demo-view-desmos');
+  const tabManual  = document.getElementById('tab-manual');
+  const tabDesmos  = document.getElementById('tab-desmos');
+  if (type === 'manual') {
+    manualView.style.display = 'block';
+    desmosView.style.display = 'none';
+    tabManual.className = 'demo-tab tab--active-red';
+    tabDesmos.className = 'demo-tab';
+  } else {
+    manualView.style.display = 'none';
+    desmosView.style.display = 'block';
+    tabManual.className = 'demo-tab';
+    tabDesmos.className = 'demo-tab tab--active-green';
+  }
+}
+</script>
+</body>
+</html>
